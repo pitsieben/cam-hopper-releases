@@ -42,10 +42,12 @@
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><img src="logo.png" alt="Cam Hopper logo"><div><h1>Cam Hopper</h1><p class="tag">CAM for Rhino 8 – a panel in Rhino and components in Grasshopper</p></div></div>
+  <div class="brand"><img src="logo.png" alt="Cam Hopper logo"><div><h1>Cam Hopper <span class="badge pre" style="vertical-align:middle;font-size:12px">pre-release</span></h1><p class="tag">CAM for Rhino 8 – a panel in Rhino and components in Grasshopper · internal test version</p></div></div>
   <div class="hero" id="hero"><span class="small">Loading the latest version…</span></div>
 </div></header>
 <main class="wrap">
+  <h2>About</h2>
+  <div class="card"><p><b>Pre-release – internal test version.</b> Cam Hopper is developed by pitsieben, who works at IAAC (Institute for Advanced Architecture of Catalonia), as independent personal research, in their own time and with their own resources. It was developed with the help of Claude, Anthropic's AI model, as a coding assistant. It is shared with IAAC colleagues for testing, with IAAC's permission. It is not an official IAAC product.</p><p>Provided as is, without warranty: check every toolpath before cutting.</p></div>
   <h2>Install</h2>
   <div class="card"><ol class="steps">
     <li>Close Rhino, download the setup and run it. Windows SmartScreen may warn because the file is not code-signed: <b>More info › Run anyway</b>.</li>
@@ -56,7 +58,7 @@
   <h2>All versions</h2>
   <div id="list"><div class="card">Loading…</div></div>
 </main>
-<footer>Internal test versions. Generated toolpaths are candidates for review: simulate and check the machine code before cutting.</footer>
+<footer>Cam Hopper pre-release · developed by pitsieben (IAAC) as independent personal research, with Claude (Anthropic) as coding assistant · not an official IAAC product · provided as is, without warranty. Generated toolpaths are candidates for review: simulate and check the machine code before cutting.</footer>
 <script>
 const REPO = "pitsieben/cam-hopper-releases";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

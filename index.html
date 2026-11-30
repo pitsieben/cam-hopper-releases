@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Cam Hopper versions site. Published by .github/workflows/release.yml to the public repository
+     pitsieben/cam-hopper-releases (GitHub Pages). Lists every release from the GitHub API, newest first. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cam Hopper – versions</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg: #f4f5f7; --card: #fff; --text: #181a1f; --muted: #6b7079; --line: #e6e8ec; --green: #23a778; --dark: #161a22; --accent: #ea9650; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { background: linear-gradient(180deg, #262e3c, #11151b); color: #fff; padding: 46px 24px 40px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 72px; height: 72px; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: -.01em; }
+  .tag { color: #a9b2bf; margin: 2px 0 0; }
+  .hero { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
+         padding: 11px 18px; border-radius: 9px; border: 0; }
+  .btn:hover { background: #1d9168; } .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; padding: 6px 12px; }
+  .btn.ghost:hover { background: #eef0f3; }
+  .small { color: #a9b2bf; font-size: 13px; }
+  main { padding: 28px 24px 60px; }
+  h2 { font-size: 18px; margin: 30px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+  .rel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .rel-head h3 { margin: 0; font-size: 18px; }
+  .date { color: var(--muted); font-size: 13px; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 5px; }
+  .badge.latest { background: #dff5ea; color: #137a55; } .badge.pre { background: #fdecd9; color: #a45a14; }
+  .rel-head .btn { margin-left: auto; }
+  .notes { margin-top: 8px; } .notes ul { margin: 6px 0; padding-left: 20px; } .notes p { margin: 6px 0; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .steps li { margin: 4px 0; }
+  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .err { color: #b23b3b; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="logo.png" alt="Cam Hopper logo"><div><h1>Cam Hopper</h1><p class="tag">CAM for Rhino 8 – a panel in Rhino and components in Grasshopper</p></div></div>
+  <div class="hero" id="hero"><span class="small">Loading the latest version…</span></div>
+</div></header>
+<main class="wrap">
+  <h2>Install</h2>
+  <div class="card"><ol class="steps">
+    <li>Close Rhino, download the setup and run it. Windows SmartScreen may warn because the file is not code-signed: <b>More info › Run anyway</b>.</li>
+    <li>Start Rhino 8 and run the command <code>CamHopperPanel</code>. Grasshopper users find the <b>CamGh</b> tab.</li>
+    <li>Updates: Rhino offers new versions by itself (Update now / Later / Skip). <code>CamHopperUpdate</code> checks by hand.</li>
+    <li>To go back to an older version, install it from the list below; it replaces the current one.</li>
+  </ol></div>
+  <h2>All versions</h2>
+  <div id="list"><div class="card">Loading…</div></div>
+</main>
+<footer>Internal test versions. Generated toolpaths are candidates for review: simulate and check the machine code before cutting.</footer>
+<script>
+const REPO = "pitsieben/cam-hopper-releases";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Small Markdown subset of the release notes: bullets, **bold**, `code`, paragraphs.
+function md(text) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  let html = "", list = false;
+  for (const line of (text || "").split(/\r?\n/)) {
+    const li = line.match(/^\s*[-*]\s+(.*)$/);
+    if (li) { if (!list) { html += "<ul>"; list = true; } html += `<li>${inline(li[1])}</li>`; continue; }
+    if (list) { html += "</ul>"; list = false; }
+    if (line.trim()) html += `<p>${inline(line.replace(/^#+\s*/, ""))}</p>`;
+  }
+  return html + (list ? "</ul>" : "");
+}
+const setup = r => (r.assets || []).find(a => /^CamHopper-Setup.*\.exe$/i.test(a.name));
+const size = a => a ? ` (${(a.size / 1048576).toFixed(0)} MB)` : "";
+async function load() {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+    const rels = (await res.json()).filter(r => !r.draft);
+    const latest = rels.find(r => !r.prerelease);
+    if (latest && setup(latest)) {
+      const a = setup(latest);
+      document.getElementById("hero").innerHTML = `<a class="btn" href="${esc(a.browser_download_url)}">Download Cam Hopper ${esc(latest.tag_name.replace(/^v/, ""))}${size(a)}</a>
+        <span class="small">Windows · Rhino 8 · released ${new Date(latest.published_at).toLocaleDateString()}</span>`;
+    } else document.getElementById("hero").innerHTML = `<span class="small">No version released yet.</span>`;
+    document.getElementById("list").innerHTML = rels.length ? rels.map((r, i) => {
+      const a = setup(r), v = r.tag_name.replace(/^v/, "");
+      return `<div class="card"><div class="rel-head"><h3>${esc(v)}</h3>
+        ${r === latest ? '<span class="badge latest">latest</span>' : ""}${r.prerelease ? '<span class="badge pre">pre-release</span>' : ""}
+        <span class="date">${new Date(r.published_at).toLocaleDateString()}</span>
+        ${a ? `<a class="btn${r === latest ? "" : " ghost"}" href="${esc(a.browser_download_url)}">Download${size(a)}</a>` : ""}</div>
+        ${i < 3 ? `<div class="notes">${md(r.body)}</div>` : `<details><summary>Release notes</summary><div class="notes">${md(r.body)}</div></details>`}</div>`;
+    }).join("") : `<div class="card">No version released yet.</div>`;
+  } catch (e) {
+    document.getElementById("list").innerHTML = `<div class="card err">The version list could not be loaded (${esc(e.message)}). See <a href="https://github.com/${REPO}/releases">the releases page</a>.</div>`;
+    document.getElementById("hero").innerHTML = `<a class="btn" href="https://github.com/${REPO}/releases/latest">Latest version on GitHub</a>`;
+  }
+}
+load();
+</script>
+</body>
+</html>

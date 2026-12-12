@@ -38,7 +38,14 @@ Rhino offers new versions by itself. To go back to an older one, install it over
 
 ## Report a problem
 
-Open an [issue](https://github.com/pitsieben/cam-hopper-releases/issues) with what you did, your Rhino and Cam Hopper versions, and any message on the Rhino command line. If there is a file `%APPDATA%\CamHopper\errors.log`, its last lines help too. Issues are public, so leave out anything private.
+**[Report a bug or suggest an idea](https://github.com/pitsieben/cam-hopper-releases/issues/new/choose)** (needs a free GitHub account).
+
+From version 0.3.8, Cam Hopper fills in the versions and last errors for you:
+
+- **Rhino:** click **Report a problem** at the top of the panel, or run the command `CamHopperReport`
+- **Grasshopper:** right-click a component and choose **Report a problem…**
+
+Nothing is sent until you submit the form. Reports are public, so leave out anything private.
 
 ## About
 

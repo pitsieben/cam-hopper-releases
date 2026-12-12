@@ -1,0 +1,11 @@
+name: Idea or missing feature
+description: Something Cam Hopper should do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: Describe the job, and how you do it now. This page is public.
+    validations:
+      required: true

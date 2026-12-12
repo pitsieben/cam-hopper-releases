@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Common problems
+    url: https://pitsieben.github.io/cam-hopper-releases/tutorial.html#help
+    about: The panel stays empty, nothing is computed, and other quick fixes.

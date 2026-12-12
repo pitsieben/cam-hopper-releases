@@ -1,0 +1,46 @@
+name: Something is broken
+description: An error, a wrong toolpath, or a feature that does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **This page is public**: leave out anything private, such as client names.
+        Starting from Cam Hopper (**Report a problem** in the panel, or the Rhino command `CamHopperReport`) fills in the versions and errors for you.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you do, what did you expect, and what happened instead? You can paste screenshots here.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      options:
+        - Rhino panel
+        - Grasshopper
+        - Simulation
+        - Export or G-code
+        - Installing or updating
+        - Website or tutorial
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Cam Hopper, Rhino and Windows or macOS.
+      placeholder: Cam Hopper 0.3.7, Rhino 8.36, Windows 11
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical details
+      description: Filled in by Cam Hopper. Read it before you send it, and delete anything you don't want to share.
+      render: text
+  - type: textarea
+    id: file
+    attributes:
+      label: Example file (optional)
+      description: A small file that shows the problem helps most. Zip the .3dm or .gh file and drag it in here.

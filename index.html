@@ -5,54 +5,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cam Hopper – versions</title>
+<title>Cam Hopper: CAM for Rhino 8</title>
+<meta name="description" content="Download Cam Hopper, a CAM plug-in for Rhino 8 and Grasshopper, and learn to use it step by step.">
 <link rel="icon" href="favicon.ico">
-<style>
-  :root { --bg: #f4f5f7; --card: #fff; --text: #181a1f; --muted: #6b7079; --line: #e6e8ec; --green: #23a778; --dark: #161a22; --accent: #ea9650; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
-  header { background: linear-gradient(180deg, #262e3c, #11151b); color: #fff; padding: 46px 24px 40px; }
-  .wrap { max-width: 880px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 18px; }
-  .brand img { width: 72px; height: 72px; }
-  h1 { margin: 0; font-size: 34px; letter-spacing: -.01em; }
-  .tag { color: #a9b2bf; margin: 2px 0 0; }
-  .hero { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
-         padding: 11px 18px; border-radius: 9px; border: 0; }
-  .btn:hover { background: #1d9168; } .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; padding: 6px 12px; }
-  .btn.ghost:hover { background: #eef0f3; }
-  .small { color: #a9b2bf; font-size: 13px; }
-  main { padding: 28px 24px 60px; }
-  h2 { font-size: 18px; margin: 30px 0 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
-  .rel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-  .rel-head h3 { margin: 0; font-size: 18px; }
-  .date { color: var(--muted); font-size: 13px; }
-  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 5px; }
-  .badge.latest { background: #dff5ea; color: #137a55; } .badge.pre { background: #fdecd9; color: #a45a14; }
-  .rel-head .btn { margin-left: auto; }
-  .notes { margin-top: 8px; } .notes ul { margin: 6px 0; padding-left: 20px; } .notes p { margin: 6px 0; }
-  details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 6px; }
-  .steps li { margin: 4px 0; }
-  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
-  .err { color: #b23b3b; }
-  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap">
+  <nav class="top" aria-label="Site"><a class="on" aria-current="page" href="./">Download</a><a href="tutorial.html">Rhino tutorial</a><a href="grasshopper.html">Grasshopper tutorial</a><a href="https://github.com/pitsieben/cam-hopper-releases">GitHub</a></nav>
   <div class="brand"><img src="logo.png" alt="Cam Hopper logo"><div><h1>Cam Hopper <span class="badge pre" style="vertical-align:middle;font-size:12px">pre-release</span></h1><p class="tag">CAM for Rhino 8 – a panel in Rhino and components in Grasshopper · pre-release for internal use at IAAC</p></div></div>
   <div class="hero" id="hero"><span class="small">Loading the latest version…</span></div>
 </div></header>
 <main class="wrap">
+  <img class="shot" src="img/board-sim-end.jpg" width="1400" height="1055" alt="Simulation of a finished board in Cam Hopper: a pocket, four holes and the outline are cut">
+  <h2>Learn it</h2>
+  <div class="tiles">
+    <a class="tile" href="tutorial.html#board"><img src="img/board-sim-pocket.jpg" alt=""><div><b>Cut a first board</b><span>Pocket, holes and outline, made from three operations on curves</span></div></a>
+    <a class="tile" href="tutorial.html#dish"><img src="img/dish-sim.jpg" alt=""><div><b>Cut a 3D dish</b><span>Rough with a flat tool, finish with a ball tool</span></div></a>
+    <a class="tile" href="grasshopper.html"><img class="wiretile" src="img/grasshopper.png" alt=""><div><b>Use Grasshopper</b><span>Build the job from components, also for 6-axis robots</span></div></a>
+  </div>
   <h2>About</h2>
   <div class="card"><p>Cam Hopper is a pre-release, currently just for internal use at IAAC. It's a research project by Pit Siebenaler, built with help from Claude (Anthropic). Please check every toolpath before cutting.</p></div>
   <h2>Install</h2>
   <div class="card"><ol class="steps">
     <li>Close Rhino, download the setup and run it. Windows SmartScreen may warn because the file is not code-signed: <b>More info › Run anyway</b>.</li>
     <li><b>First install only:</b> start Rhino 8, run <code>PlugInManager</code>, click <b>Install...</b> and choose <code>%APPDATA%\Grasshopper\Libraries\CamGh\CamHopper.rhp</code>. Rhino remembers it; updates do not need this step.</li>
-    <li>Run the command <code>CamHopperPanel</code>. Grasshopper users find the <b>CamGh</b> tab.</li>
+    <li>Run the command <code>CamHopperPanel</code>. Grasshopper users find the <b>CamGh</b> tab. Then follow the <a href="tutorial.html">tutorial</a>.</li>
     <li>Updates: Rhino offers new versions by itself (Update now / Later / Skip). <code>CamHopperUpdate</code> checks by hand.</li>
     <li>To go back to an older version, install it from the list below; it replaces the current one.</li>
   </ol></div>
@@ -85,7 +63,7 @@ async function load() {
     const latest = rels.find(r => !r.prerelease);
     if (latest && setup(latest)) {
       const a = setup(latest);
-      document.getElementById("hero").innerHTML = `<a class="btn" href="${esc(a.browser_download_url)}">Download Cam Hopper ${esc(latest.tag_name.replace(/^v/, ""))}${size(a)}</a>
+      document.getElementById("hero").innerHTML = `<a class="btn" href="${esc(a.browser_download_url)}">Download Cam Hopper ${esc(latest.tag_name.replace(/^v/, ""))}${size(a)}</a><a class="btn dark" href="tutorial.html">Start the tutorial</a>
         <span class="small">Windows · Rhino 8 · released ${new Date(latest.published_at).toLocaleDateString()}</span>`;
     } else document.getElementById("hero").innerHTML = `<span class="small">No version released yet.</span>`;
     document.getElementById("list").innerHTML = rels.length ? rels.map((r, i) => {

@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- Cam Hopper Grasshopper tutorial, published with index.html (see there). Component and input names as in 0.3.7. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cam Hopper in Grasshopper: tutorial</title>
+<meta name="description" content="Build CAM jobs from Grasshopper components: a 3D dish, a flat board, and the 6-axis robot operations.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wide">
+  <nav class="top" aria-label="Site"><a href="./">Download</a><a href="tutorial.html">Rhino tutorial</a><a class="on" aria-current="page" href="grasshopper.html">Grasshopper tutorial</a><a href="https://github.com/pitsieben/cam-hopper-releases">GitHub</a></nav>
+  <h1>Grasshopper tutorial</h1>
+  <p class="tag">The same toolpaths, built from components. Change the model or a slider and the job follows.</p>
+</div></header>
+<main class="wide"><div class="tut">
+<nav class="toc" aria-label="On this page">
+  <a href="#idea">How it fits together</a>
+  <a href="#dish">Cut a 3D dish</a>
+  <a href="#export">Simulate and export</a>
+  <a href="#board">Cut a flat board</a>
+  <a href="#robot">6-axis robot operations</a>
+  <a href="#components">Find a component</a>
+  <a href="#help">When something is off</a>
+</nav>
+<div>
+
+<section id="idea">
+  <h2>How it fits together</h2>
+  <p class="lead">You need Cam Hopper <a href="./">installed</a>. Start Rhino, run <code>Grasshopper</code> and open the <b>CamGh</b> tab.</p>
+  <p>Every definition has the same order: describe the job, add operations, and let <b>CAM Core</b> calculate them.</p>
+  <figure class="scroll"><svg class="wires" viewBox="0 0 1000 460" role="img" aria-label="Wiring: part and stock go into Job Setup. Job Setup, a flat tool and cut parameters go into Horizontal Roughing. Job Setup, a ball tool and its own cut parameters go into Parallel Finishing. Both go into CAM Core, which feeds Deconstruct Toolpath, CAM Analysis and Post Export.">
+<path d="M140 54.0C170.0 54.0 160.0 81.0 190 81.0"/><path d="M140 124.0C170.0 124.0 160.0 97.0 190 97.0"/><path d="M348 89.0C379.2 89.0 368.8 160.0 400 160.0"/><path d="M348 189.0C379.2 189.0 368.8 174.0 400 174.0"/><path d="M348 259.0C379.2 259.0 368.8 188.0 400 188.0"/><path d="M348 89.0C379.2 89.0 368.8 330.0 400 330.0"/><path d="M348 349.0C379.2 349.0 368.8 344.0 400 344.0"/><path d="M348 419.0C379.2 419.0 368.8 358.0 400 358.0"/><path d="M584 174.0C608 174.0 586 251.0 610 251.0"/><path d="M558 344.0C589.2 344.0 578.8 267.0 610 267.0"/><path d="M768 259.0C792 259.0 776 174.0 800 174.0"/><path d="M768 259.0C792 259.0 776 259.0 800 259.0"/><path d="M768 259.0C792 259.0 776 344.0 800 344.0"/>
+<g><rect x="10" y="30" width="130" height="48" rx="7"/><text x="22" y="51">Part</text><text class="s" x="22" y="67">Mesh</text></g>
+<g><rect x="10" y="100" width="130" height="48" rx="7"/><text x="22" y="121">Stock</text><text class="s" x="22" y="137">Box</text></g>
+<g><rect x="190" y="65" width="158" height="48" rx="7"/><image href="img/gh/JobSetup.png" x="198" y="76" width="26" height="26"/><text x="231" y="94">Job Setup</text></g>
+<g><rect x="190" y="165" width="158" height="48" rx="7"/><image href="img/gh/Tool.png" x="198" y="176" width="26" height="26"/><text x="231" y="186">Tool</text><text class="s" x="231" y="202">Flat 6</text></g>
+<g><rect x="190" y="235" width="158" height="48" rx="7"/><image href="img/gh/CutParameters.png" x="198" y="246" width="26" height="26"/><text x="231" y="256">Cut Parameters</text><text class="s" x="231" y="272">40 / 50 / 0.5</text></g>
+<g><rect x="190" y="325" width="158" height="48" rx="7"/><image href="img/gh/Tool.png" x="198" y="336" width="26" height="26"/><text x="231" y="346">Tool</text><text class="s" x="231" y="362">Ball 6</text></g>
+<g><rect x="190" y="395" width="158" height="48" rx="7"/><image href="img/gh/CutParameters.png" x="198" y="406" width="26" height="26"/><text x="231" y="416">Cut Parameters</text><text class="s" x="231" y="432">15 / 50 / 0</text></g>
+<g><rect x="400" y="150" width="184" height="48" rx="7"/><image href="img/gh/HorizontalRoughing.png" x="408" y="161" width="26" height="26"/><text x="441" y="179">Horizontal Roughing</text></g>
+<g><rect x="400" y="320" width="158" height="48" rx="7"/><image href="img/gh/ParallelFinishing.png" x="408" y="331" width="26" height="26"/><text x="441" y="349">Parallel Finishing</text></g>
+<g><rect x="610" y="235" width="158" height="48" rx="7"/><image href="img/gh/Core.png" x="618" y="246" width="26" height="26"/><text x="651" y="264">CAM Core</text></g>
+<g><rect x="800" y="150" width="184" height="48" rx="7"/><image href="img/gh/DeconstructToolpath.png" x="808" y="161" width="26" height="26"/><text x="841" y="179">Deconstruct Toolpath</text></g>
+<g><rect x="800" y="235" width="158" height="48" rx="7"/><image href="img/gh/Analysis.png" x="808" y="246" width="26" height="26"/><text x="841" y="264">CAM Analysis</text></g>
+<g><rect x="800" y="320" width="158" height="48" rx="7"/><image href="img/gh/Core.png" x="808" y="331" width="26" height="26"/><text x="841" y="349">Post Export</text></g>
+</svg><figcaption>The definition you build below. Roughing goes into CAM Core first, then finishing.</figcaption></figure>
+  <p class="note"><b>Can't find an input?</b> Components start with only the inputs you usually need. Right-click one and choose <b>Show all inputs</b>, or zoom in and click the <b>+</b>.</p>
+</section>
+
+<section id="dish">
+  <h2>Cut a 3D dish</h2>
+  <p class="lead">A round hollow in a block, roughed with a flat tool and finished with a ball tool.</p>
+
+  <h3>1. Part and stock</h3>
+  <ol>
+    <li>Model the dish as in <a href="tutorial.html#dish">step 1 of the Rhino tutorial</a>, in millimetres.</li>
+    <li>Place a <b>Mesh</b> parameter and set it to a mesh of the dish. The Rhino command <code>Mesh</code> makes one from the solid.</li>
+    <li>Place a <b>Box</b> parameter, right-click it, choose <b>Set one Box</b> and draw the stock: from <code>0,0,0</code> to <code>120,120</code>, <b>22</b> high.</li>
+    <li>Place <b>Job Setup</b> and show all its inputs. Wire the mesh into <b>Part Mesh</b> and the box into <b>Stock</b>.</li>
+  </ol>
+  <p>Without a stock box, Job Setup uses the size of the part plus <b>Margin</b> on every side, also above and below.</p>
+
+  <h3>2. Roughing</h3>
+  <ol>
+    <li>Place a <b>Tool</b>: Diameter <b>6</b>, Shape <b>Flat</b>, Flutes <b>2</b>, RPM <b>12000</b>.</li>
+    <li>Place <b>Cut Parameters</b>: Stepover % <b>40</b>, Stepdown % <b>50</b>, Stock to Leave <b>0.5</b>.</li>
+    <li>Place <b>Horizontal Roughing</b> and wire in Job Setup, the tool and the cut parameters.</li>
+    <li>Show its hidden inputs and set <b>Clear Flats</b> to <b>True</b>, so the flat top is roughed as well.</li>
+  </ol>
+
+  <h3>3. Finishing</h3>
+  <ol>
+    <li>Place a second <b>Tool</b> with the same values, but Shape <b>Ball</b>.</li>
+    <li>Place a second <b>Cut Parameters</b>: Stepover % <b>15</b>, Stepdown % <b>50</b>, Stock to Leave <b>0</b>.</li>
+    <li>Place <b>Parallel Finishing</b> and wire in the same Job Setup, the ball tool and the new cut parameters.</li>
+  </ol>
+
+  <h3>4. Calculate</h3>
+  <ol>
+    <li>Place <b>CAM Core</b>. Wire the <b>Command</b> of Horizontal Roughing into <b>Commands</b>, then hold <kbd>Shift</kbd> and add the one from Parallel Finishing. They are cut in this order.</li>
+    <li>Wait until the message under CAM Core says <b>job ready</b>. It calculates in the background, so you can keep working in Rhino.</li>
+    <li>Wire <b>Operation Results</b> into <b>Deconstruct Toolpath</b> to see the toolpath in Rhino, and into <b>CAM Analysis</b> for the machining time.</li>
+  </ol>
+</section>
+
+<section id="export">
+  <h2>Simulate and export</h2>
+  <ol>
+    <li>Click <b>Settings</b> under CAM Core, open <b>Simulation</b> and press <b>Play</b>. The <a href="tutorial.html#check">Rhino tutorial</a> lists what to check.</li>
+    <li>Wire <b>Operation Results</b> into <b>Post Export</b> and choose a <b>Post</b>: G-code, CNC-STEP or ShopBot.</li>
+    <li>Give <b>File</b> a folder or a file path.</li>
+    <li>Wire a point into <b>Work Zero</b>. It becomes X0 Y0 Z0 in the machine file, for example a corner of the stock top. Set the same point on the machine.</li>
+    <li>Set <b>Write</b> to <b>True</b> to save the file, and read the <b>Warnings</b> output. Set it back to False afterwards, or the file is written again after every change.</li>
+  </ol>
+  <figure><img class="shot" src="img/dish-sim.jpg" width="1400" height="1055" alt="Simulation of the dish halfway through finishing"><figcaption>The simulation is the same one as in the Rhino panel.</figcaption></figure>
+  <p class="note"><b>Before cutting:</b> open the file in your machine's own software, check the speeds for your tool and material, and run it above the material first.</p>
+</section>
+
+<section id="board">
+  <h2>Cut a flat board</h2>
+  <p class="lead">The board from the <a href="tutorial.html#board">Rhino tutorial</a>: a pocket, four holes and the outline. Draw the same curves at Z 0.</p>
+  <ol>
+    <li><b>Job Setup:</b> in Grasshopper, a board always needs a part and a stock. Use a mesh box of the board, from <code>0,0,-18</code> to <code>200,120,0</code>, as <b>Part Mesh</b>, and a larger box, from <code>-25,-25,-18</code> to <code>225,145,0</code>, as <b>Stock</b>. The tool needs that space around the outline.</li>
+    <li><b>Pocket:</b> wire the pocket curve into <b>Machining Region</b>, and that into <b>Pocketing</b>. Set <b>Depth</b> to <b>8</b>.</li>
+    <li><b>Holes:</b> wire the circles into <b>Holes</b> of <b>Drilling</b>. Keep <b>Depth</b> at <b>10</b>.</li>
+    <li><b>Outline:</b> wire the outline into <b>Profiling</b> and set <b>Depth</b> to <b>18</b>. For tabs, add <b>Profile Settings</b> with Tab Count <b>4</b>, Tab Width <b>10</b> and Tab Height <b>3</b>, and wire it into the hidden input <b>Profile Settings</b>.</li>
+    <li>Give all three the same Job Setup, a 6 mm flat tool, and cut parameters with Stock to Leave <b>0</b>. Wire them into <b>CAM Core</b> in this order, with the outline last.</li>
+  </ol>
+  <p>The entry and exit settings for profiling that came with 0.3.7 are only in the Rhino panel so far. Here, Profile Settings has the simpler <b>Lead</b> and <b>Lead Length</b>.</p>
+</section>
+
+<section id="robot">
+  <h2>6-axis robot operations</h2>
+  <p class="lead">These are only available in Grasshopper. They tilt the tool, for robots and 5-axis machines.</p>
+  <div class="scroll"><table>
+    <tr><th>Component</th><th>Use it to</th></tr>
+    <tr><td><b>Multi-Axis Roughing</b></td><td>Rough a part from several fixed directions, so undercuts and steep sides are reached. Leave <b>Directions</b> empty to have them chosen for you.</td></tr>
+    <tr><td><b>Region Finishing</b></td><td>Finish the part in patches, each from one fixed direction. Use a ball tool.</td></tr>
+    <tr><td><b>Surface Roughing</b>, <b>Surface Finishing</b></td><td>Follow one ring-shaped surface with a tool that tilts all the time. Pick the surface with <b>Surface Select</b> and use a ball tool.</td></tr>
+  </table></div>
+  <ol>
+    <li>Set <b>Reach</b> and <b>Holder Diameter</b> of the tool to the real sizes. They decide which directions are possible.</li>
+    <li>Wire clamps or a pedestal into <b>Fixture Mesh</b> of Job Setup, and set <b>Clearance Below Stock</b> to the free height under the stock.</li>
+    <li>Wire roughing, then finishing, into CAM Core.</li>
+    <li>Use <b>Tool Planes</b> from <b>Deconstruct Toolpath</b> as targets in your robot plug-in. Post Export only writes jobs with a vertical tool.</li>
+  </ol>
+  <p class="note"><b>Check the moves between directions in your robot simulation.</b> Cam Hopper doesn't know your robot arm or its cell.</p>
+</section>
+
+<section id="components">
+  <h2>Find a component</h2>
+  <div class="scroll"><table>
+    <tr><th>I want to</th><th>Component</th></tr>
+    <tr><td>Load a tool from a library file</td><td>Tool Library</td></tr>
+    <tr><td>Change how the tool enters, leaves and travels</td><td>Links</td></tr>
+    <tr><td>Machine only part of the model</td><td>Machining Region, into the hidden input Region</td></tr>
+    <tr><td>Finish round shapes or steep walls</td><td>Spiral Finishing, Radial Finishing, Waterline Finishing</td></tr>
+    <tr><td>See every move with its length, feed and time</td><td>Toolpath Moves</td></tr>
+    <tr><td>Get the toolpath as curves</td><td>Toolpath Curves</td></tr>
+    <tr><td>Get the remaining material as geometry</td><td>Stock Preview</td></tr>
+  </table></div>
+</section>
+
+<section id="help">
+  <h2>When something is off</h2>
+  <div class="scroll"><table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>There is no CamGh tab</td><td>Restart Rhino after installing. The files belong in <code>%APPDATA%\Grasshopper\Libraries\CamGh</code>.</td></tr>
+    <tr><td>CAM Core stays on "Computing"</td><td>Large models take minutes. Set <b>Grid Resolution</b> of Horizontal Roughing to 2 or 3 mm while you try things out.</td></tr>
+    <tr><td>An error about different Job Setups</td><td>Wire the same Job Setup into every operation.</td></tr>
+    <tr><td>Roughing stops above the floor</td><td>The tool is too short. Set <b>Reach</b> to its real length below the holder; without it, 4 times the diameter is used.</td></tr>
+    <tr><td>The pattern you chose is not used</td><td>Not every operation has every pattern. Hover over the component to read its remark.</td></tr>
+  </table></div>
+  <p>Still stuck? Open an <a href="https://github.com/pitsieben/cam-hopper-releases/issues">issue on GitHub</a>. Issues are public, so leave out anything private.</p>
+</section>
+
+</div></div></main>
+<footer>Cam Hopper · pre-release for internal use at IAAC · by Pit Siebenaler, built with help from Claude (Anthropic)</footer>
+</body>
+</html>

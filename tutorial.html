@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- Cam Hopper tutorial, published with index.html (see there). The pictures in img/ show version 0.3.7; the settings
+     and numbers come from jobs computed with that version's engine. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cam Hopper tutorial</title>
+<meta name="description" content="Step by step from an empty Rhino file to a machine file: a board with a pocket, holes and an outline, then a 3D dish.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wide">
+  <nav class="top" aria-label="Site"><a href="./">Download</a><a class="on" aria-current="page" href="tutorial.html">Rhino tutorial</a><a href="grasshopper.html">Grasshopper tutorial</a><a href="https://github.com/pitsieben/cam-hopper-releases">GitHub</a></nav>
+  <h1>Rhino tutorial</h1>
+  <p class="tag">From an empty Rhino file to a machine file. Start with the board, then try the 3D dish.</p>
+</div></header>
+<main class="wide"><div class="tut">
+<nav class="toc" aria-label="On this page">
+  <a href="#start">Open the panel</a>
+  <a href="#board">Cut a first board</a>
+  <a href="#check">Simulate and check</a>
+  <a href="#export">Write the machine file</a>
+  <a href="#dish">Cut a 3D dish</a>
+  <a href="#flip">Cut both sides</a>
+  <a href="#tools">Tools and templates</a>
+  <a href="#grasshopper">Use Grasshopper</a>
+  <a href="#help">When something is off</a>
+</nav>
+<div>
+
+<section id="start">
+  <h2>Open the panel</h2>
+  <p class="lead">You need Rhino 8 on Windows with Cam Hopper <a href="./">installed</a>.</p>
+  <div class="row">
+    <ol>
+      <li>Start a new Rhino file in <b>millimetres</b>.</li>
+      <li>Run the command <code>CamHopperPanel</code>. The first start takes a few seconds, because the panel also starts the part that calculates the toolpaths.</li>
+      <li>Open the <b>Job</b> tab. A new job has one setup and one tool, a 6 mm flat end mill called T1.</li>
+    </ol>
+    <figure><img class="shot" src="img/panel-empty.png" width="430" height="437" alt="The Job tab of an empty job: stock, work zero and the + Operation button"><figcaption>The Job tab of a new file.</figcaption></figure>
+  </div>
+  <p>The job is saved inside your Rhino file, and every change can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+</section>
+
+<section id="board">
+  <h2>Cut a first board</h2>
+  <p class="lead">An 18 mm board, 200 × 120 mm, with a pocket and four holes, cut free along its outline. All with the 6 mm tool.</p>
+
+  <h3>1. Draw the curves</h3>
+  <p>Draw in the <b>Top</b> view. The curves lie on the top face of the material, so Z 0 is the top of the board and the tool cuts down from there.</p>
+  <ul>
+    <li><b>Outline:</b> a rectangle from <code>0,0</code> to <code>200,120</code></li>
+    <li><b>Pocket:</b> a rectangle from <code>40,25</code> to <code>160,95</code>, with corners rounded by 10 mm</li>
+    <li><b>Holes:</b> four circles with a diameter of 6 mm, centred at <code>15,15</code>, <code>185,15</code>, <code>185,105</code> and <code>15,105</code></li>
+  </ul>
+  <p>You don't need to model the board. Pocketing, profiling, drilling and flat engraving cut the block under their curves.</p>
+
+  <h3>2. Add the pocket</h3>
+  <div class="row">
+    <ol>
+      <li>Click <b>+ Operation</b>, then <b>Pocketing</b>. The operation opens on its <b>Control Geometry</b> tab.</li>
+      <li>Click <b>Select curves</b>, pick the pocket curve in Rhino and press <kbd>Enter</kbd>.</li>
+      <li>Open <b>Cut Levels</b> and set <b>Total cut depth</b> to <b>8</b>.</li>
+    </ol>
+    <figure><img class="shot" src="img/pocket-levels.png" width="430" height="317" alt="Cut Levels tab with a total cut depth of 8 mm and a stepdown of 50 percent of the tool diameter"><figcaption>A stepdown of 50 % of a 6 mm tool is 3 mm per level.</figcaption></figure>
+  </div>
+
+  <h3>3. Add the holes</h3>
+  <div class="row">
+    <ol>
+      <li>Add <b>Drilling</b> and click <b>Select points / circles</b>. Pick the four circles.</li>
+      <li>In <b>Cut Parameters</b>, leave <b>Hole depth</b> at <b>10</b>.</li>
+    </ol>
+    <figure><img class="shot" src="img/drilling.png" width="430" height="298" alt="Drilling with the standard cycle and a hole depth of 10 mm"><figcaption>For deep holes, <b>Deep (peck)</b> pulls the tool out to clear the chips.</figcaption></figure>
+  </div>
+  <p>Drilling only goes straight down, so a hole is as wide as the tool. Use Pocketing for larger holes.</p>
+
+  <h3>4. Cut the outline</h3>
+  <div class="row">
+    <ol>
+      <li>Add <b>Profiling</b> and select the outline.</li>
+      <li>In <b>Cut Parameters</b>, keep <b>Cut side</b> on <b>Outside</b>, so the board keeps its size.</li>
+      <li>In <b>Cut Levels</b>, set <b>Total cut depth</b> to <b>18</b>.</li>
+      <li>In <b>Bridges / Tabs</b>, set <b>Number of tabs</b> to <b>4</b>. The tabs hold the board in place until you cut them by hand.</li>
+    </ol>
+    <figure><img class="shot" src="img/profile-tabs.png" width="430" height="240" alt="Bridges / Tabs with four tabs, 10 mm wide and 3 mm high"></figure>
+  </div>
+  <p>Keep the outline last in the list: once the board is cut free, it can move. Use the arrows at the bottom of an operation to change the order.</p>
+
+  <h3>5. Compute</h3>
+  <div class="row">
+    <div>
+      <p>Click <b>Compute</b>. A green dot appears next to each operation, and the toolpaths appear in Rhino.</p>
+      <p>You should see the same numbers as here. If you change something, click <b>Compute</b> again, or turn on <b>Auto</b> to have it done for you.</p>
+    </div>
+    <figure><img class="shot" src="img/board-result.png" width="430" height="215" alt="Pocketing 3 paths 9.84 m, Drilling 4 paths 0.04 m, Profiling 6 paths 4.01 m"></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Colour in Rhino</th><th>What the tool does</th></tr>
+    <tr><td><i class="key" style="background:#00c8e1"></i>Cut</td><td>Cuts in a straight line</td></tr>
+    <tr><td><i class="key" style="background:#141ec8"></i>Arc</td><td>Cuts along an arc</td></tr>
+    <tr><td><i class="key" style="background:#f0c800"></i>Plunge</td><td>Goes straight down</td></tr>
+    <tr><td><i class="key" style="background:#1ebe28"></i>Approach / departure</td><td>Moves in beside the cut, or away from it</td></tr>
+    <tr><td><i class="key" style="background:#eb14dc"></i>Engage / ramp</td><td>Enters the material</td></tr>
+    <tr><td><i class="key" style="background:#e11e1e"></i>Retract</td><td>Goes up</td></tr>
+    <tr><td><i class="key" style="background:#969696"></i>Travel</td><td>Moves above the material to the next cut</td></tr>
+  </table></div>
+
+  <h3>Optional: change how the tool enters</h3>
+  <div class="row">
+    <div>
+      <p>In Profiling, <b>Entry / Exit</b> decides how the tool gets into the cut and out again.</p>
+      <ul>
+        <li><b>Lines &amp; Arcs</b> comes in from the side on a curve. It leaves the cleanest edge, but needs free space beside the part.</li>
+        <li><b>Along Path</b> slopes down along the contour. Use it when there is no space beside it.</li>
+        <li><b>None</b> plunges straight down at the start point.</li>
+      </ul>
+    </div>
+    <figure><img class="shot" src="img/profile-entry.png" width="430" height="472" alt="Entry / Exit tab of Profiling with Lines and Arcs selected"></figure>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Simulate and check</h2>
+  <p>Click <b>Simulate</b> at the top of the setup, then <b>Play</b>. Drag the slider to look at any moment.</p>
+  <figure><img class="shot" src="img/board-sim-end.jpg" width="1400" height="1055" alt="The simulated board after all three operations, with zero collisions"><figcaption>The finished board. Brown is the original surface, grey is what was cut.</figcaption></figure>
+  <p>Before you go to the machine, check that:</p>
+  <ul>
+    <li>the shape is right and nothing is cut that should stay;</li>
+    <li>the tabs are there;</li>
+    <li><b>Collisions</b> shows 0. This compares the tool shank, holder and spindle with the material. It doesn't know about your clamps, screws or machine bed.</li>
+  </ul>
+</section>
+
+<section id="export">
+  <h2>Write the machine file</h2>
+  <div class="row">
+    <ol>
+      <li>In the <b>Job</b> tab, check <b>Work zero</b>. With <b>Model origin</b>, X0 Y0 Z0 of the machine file is Rhino's origin: in this example, the front left corner of the board on its top face. Set that same point on the machine.</li>
+      <li>Open the <b>Export</b> tab and choose a <b>Post</b>: G-code, CNC-STEP or ShopBot.</li>
+      <li>Choose your <b>Machine</b>. If it isn't listed, leave it on <b>Custom</b>.</li>
+      <li>Click <b>Write files</b>, then <b>Open folder</b>. You get one file per setup. Read any warnings shown below the button.</li>
+    </ol>
+    <figure><img class="shot" src="img/export.png" width="430" height="329" alt="Export tab with post, folder, machine and the Write files button"></figure>
+  </div>
+  <p class="note"><b>Before cutting:</b> open the file in your machine's own software, check the speeds for your tool and material, and run it above the material first. Cam Hopper is a pre-release and doesn't calculate the load on the tool.</p>
+</section>
+
+<section id="dish">
+  <h2>Cut a 3D dish</h2>
+  <p class="lead">A round hollow in a block. A flat tool removes most of the material, then a ball tool makes the surface smooth.</p>
+
+  <h3>1. Model the part and the stock</h3>
+  <p>3D operations need two solids: the <b>part</b> you want, and the <b>stock</b>, the block you start with.</p>
+  <ol>
+    <li>Make a box from <code>0,0,0</code> to <code>120,120</code>, <b>20</b> high.</li>
+    <li>Make a sphere centred at <code>60,60,50</code> with a radius of <b>42</b>.</li>
+    <li>Subtract the sphere from the box with <code>BooleanDifference</code>. This is the part.</li>
+    <li>Make a second box in the same place, <b>22</b> high. This is the stock, 2 mm thicker than the part.</li>
+  </ol>
+
+  <h3>2. Pick the stock and add a ball tool</h3>
+  <div class="row">
+    <ol>
+      <li>In the Job tab, click <b>Pick stock</b> and pick the 22 mm box. You can hide it afterwards.</li>
+      <li>Check that <b>Part</b> says <b>1 polysurface visible inside the stock</b>. Every visible object inside the stock counts as part, so hide anything that isn't.</li>
+      <li>Open <b>Tools</b>, click <b>+ Tool</b> and change the new tool to <b>Ball</b>, <b>6</b> mm.</li>
+    </ol>
+    <figure><img class="shot" src="img/dish-result.png" width="430" height="536" alt="The dish job with its stock, part, Horizontal Roughing and Parallel Finishing"><figcaption>The finished job.</figcaption></figure>
+  </div>
+
+  <h3>3. Rough it</h3>
+  <div class="row">
+    <ol>
+      <li>Go back to <b>Setups &amp; operations</b> and add <b>Horizontal Roughing</b> with the flat tool.</li>
+      <li>In <b>Cut Parameters</b>, keep <b>Stock</b> at <b>0.5</b>. That layer is left for the ball tool.</li>
+      <li>In <b>Cut Levels</b>, set <b>Clear flats</b> to <b>Yes</b>, so the flat top is roughed as well.</li>
+    </ol>
+    <figure><img class="shot" src="img/dish-levels.png" width="430" height="608" alt="Cut Levels tab of Horizontal Roughing with Clear flats set to Yes"></figure>
+  </div>
+
+  <h3>4. Finish it</h3>
+  <div class="row">
+    <ol>
+      <li>Add <b>Parallel Finishing</b>. In its <b>Tool</b> tab, choose the ball tool.</li>
+      <li>In <b>Cut Parameters</b>, keep the stepover at <b>15 %</b>. A smaller value is smoother but takes longer.</li>
+      <li>Click <b>Compute</b>, then <b>Simulate</b>.</li>
+    </ol>
+    <figure><img class="shot" src="img/dish-finish.png" width="430" height="717" alt="Cut Parameters of Parallel Finishing with a stepover of 15 percent"></figure>
+  </div>
+  <figure><img class="shot" src="img/dish-sim.jpg" width="1400" height="1055" alt="The dish during finishing: the left half is smooth, the right half still shows the roughing steps"><figcaption>Halfway through finishing: smooth on the left, roughing steps still visible on the right.</figcaption></figure>
+
+  <h3>Which finishing to use</h3>
+  <div class="scroll"><table>
+    <tr><th>Shape</th><th>Operation</th></tr>
+    <tr><td>Gentle surfaces, reliefs</td><td>Parallel Finishing</td></tr>
+    <tr><td>Round bowls and domes</td><td>Spiral / Radial / Waterline, pattern Spiral or Radial</td></tr>
+    <tr><td>Steep walls</td><td>Spiral / Radial / Waterline, pattern Waterline, with a ball tool</td></tr>
+    <tr><td>Ridges still visible after Parallel Finishing</td><td><b>Duplicate at 90°</b> for a second pass across the first</td></tr>
+  </table></div>
+</section>
+
+<section id="flip">
+  <h2>Cut both sides</h2>
+  <ol>
+    <li>Finish the first setup with a picked stock. Turning a part over needs one.</li>
+    <li>Click <b>+ Setup</b>, pick the same stock and change <b>Top</b> to <b>Bottom</b>. The part is turned 180° about the X axis, the way you turn it on the machine.</li>
+    <li>The setup now shows <b>Starts from</b>: it begins with the material the first setup leaves.</li>
+    <li>Add the operations for the second side. Export writes a separate file for each setup.</li>
+  </ol>
+  <p>Give each setup its own <b>Work zero</b>, for example a corner of the stock top, and set that point again after turning the part.</p>
+</section>
+
+<section id="tools">
+  <h2>Tools and templates</h2>
+  <div class="row">
+    <ul>
+      <li><b>F</b> is the cutting feed, <b>Fz</b> the plunge feed and <b>Ft</b> the speed between cuts, all in mm/min. The values for 6 mm tools are a starting point; check them for your material.</li>
+      <li><b>☆</b> saves a tool to your library. <b>+ From library</b> brings it into another job.</li>
+      <li><b>Import</b> reads tool lists from CSV files, Cam Hopper JSON files and RhinoCAM <code>.vkb</code> libraries.</li>
+    </ul>
+    <figure><img class="shot" src="img/tools.png" width="430" height="286" alt="The tool list with shape, diameter, flutes, speed and feeds"></figure>
+  </div>
+  <p>To reuse a whole job, type a name at the bottom of the Job tab and click <b>Save as template</b>. A template keeps the setups, tools and operations, but not the geometry. <b>Apply</b> replaces the current job.</p>
+</section>
+
+<section id="grasshopper">
+  <h2>Use Grasshopper</h2>
+  <p>The same toolpaths are available as components, together with operations for 6-axis robots. The <a href="grasshopper.html">Grasshopper tutorial</a> builds this dish and this board again, step by step.</p>
+</section>
+
+<section id="help">
+  <h2>When something is off</h2>
+  <div class="scroll"><table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td><code>CamHopperPanel</code> is an unknown command</td><td>Run <code>PlugInManager</code>, click <b>Install...</b> and choose <code>%APPDATA%\Grasshopper\Libraries\CamGh\CamHopper.rhp</code>. This is needed once.</td></tr>
+    <tr><td>The panel keeps saying the engine is starting or not reachable</td><td>Close Rhino, end <code>CamGh.Engine</code> in the Task Manager if it is still there, and start Rhino again.</td></tr>
+    <tr><td>"pick the stock first"</td><td>Roughing and finishing need a stock: a closed box, cylinder or mesh.</td></tr>
+    <tr><td>"nothing visible inside the stock"</td><td>Show the part and check that it sits inside the stock.</td></tr>
+    <tr><td>A warning about the tool reach</td><td>The tool is too short for the depth. Without a set length, Cam Hopper assumes 4 times the diameter. Use a thicker tool or a shallower cut.</td></tr>
+    <tr><td>A setting is grey and says "not yet"</td><td>It is saved with the job but has no effect so far.</td></tr>
+    <tr><td>An update changed something you need back</td><td>Install an older version from the <a href="./">download page</a>.</td></tr>
+  </table></div>
+  <p>Still stuck? Open an <a href="https://github.com/pitsieben/cam-hopper-releases/issues">issue on GitHub</a> with what you did, your Rhino and Cam Hopper versions, and any message on the Rhino command line. Issues are public, so leave out anything private.</p>
+</section>
+
+</div></div></main>
+<footer>Cam Hopper · pre-release for internal use at IAAC · by Pit Siebenaler, built with help from Claude (Anthropic)</footer>
+</body>
+</html>

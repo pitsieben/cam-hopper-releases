@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Cam Hopper tutorial, published with index.html (see there). The pictures in img/ show version 0.4.0; the settings
+<!-- Cam Hopper tutorial, published with index.html (see there). The pictures in img/ show version 0.4.1; the settings
      and numbers come from jobs computed with that version's engine. -->
 <html lang="en">
 <head>
@@ -39,7 +39,7 @@
       <li>Run the command <code>CamHopperPanel</code>. The first start takes a few seconds, because the panel also starts the part that calculates the toolpaths.</li>
       <li>Open the <b>Job</b> tab. A new job has one setup and one tool, a 6 mm flat end mill called T1.</li>
     </ol>
-    <figure><img class="shot" src="img/panel-empty.png" width="430" height="510" alt="The Job tab of an empty job: stock, work zero and the + Operation button"><figcaption>The Job tab of a new file.</figcaption></figure>
+    <figure><img class="shot" src="img/panel-empty.png" width="430" height="515" alt="The Job tab of an empty job: stock, work zero and the + Operation button"><figcaption>The Job tab of a new file.</figcaption></figure>
   </div>
   <p>The job is saved inside your Rhino file, and every change can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
 </section>
@@ -76,7 +76,7 @@
       <li>Click <b>Select curves</b>, pick the pocket curve in Rhino and press <kbd>Enter</kbd>.</li>
       <li>Open <b>Cut Levels</b> and set <b>Total cut depth</b> to <b>8</b>.</li>
     </ol>
-    <figure><img class="shot" src="img/pocket-levels.png" width="430" height="323" alt="Cut Levels tab with a total cut depth of 8 mm and a stepdown of 50 percent of the tool diameter"><figcaption>A stepdown of 50 % of a 6 mm tool is 3 mm per level.</figcaption></figure>
+    <figure><img class="shot" src="img/pocket-levels.png" width="430" height="324" alt="Cut Levels tab with a total cut depth of 8 mm and a stepdown of 50 percent of the tool diameter"><figcaption>A stepdown of 50 % of a 6 mm tool is 3 mm per level.</figcaption></figure>
   </div>
 
   <h3>3. Add the holes</h3>
@@ -97,7 +97,7 @@
       <li>In <b>Cut Levels</b>, set <b>Total cut depth</b> to <b>18</b>.</li>
       <li>In <b>Bridges / Tabs</b>, set <b>Number of tabs</b> to <b>4</b>. The tabs hold the board in place until you cut them by hand.</li>
     </ol>
-    <figure><img class="shot" src="img/profile-tabs.png" width="430" height="253" alt="Bridges / Tabs with four tabs, 10 mm wide and 3 mm high"></figure>
+    <figure><img class="shot" src="img/profile-tabs.png" width="430" height="254" alt="Bridges / Tabs with four tabs, 10 mm wide and 3 mm high"></figure>
   </div>
   <p>Keep the outline last in the list: once the board is cut free, it can move. Use the arrows at the bottom of an operation to change the order.</p>
 
@@ -107,7 +107,7 @@
       <p>Click <b>Compute</b>. A green dot appears next to each operation, and the toolpaths appear in Rhino.</p>
       <p>You should see the same numbers as here. If you change something, click <b>Compute</b> again, or turn on <b>Auto</b> to have it done for you.</p>
     </div>
-    <figure><img class="shot" src="img/board-result.png" width="430" height="259" alt="Pocketing 3 paths 9.84 m, Drilling 4 paths 0.04 m, Profiling 6 paths 4.01 m"></figure>
+    <figure><img class="shot" src="img/board-result.png" width="430" height="261" alt="Pocketing 3 paths 9.79 m, Drilling 4 paths 0.04 m, Profiling 6 paths 4.01 m"></figure>
   </div>
   <div class="scroll"><table>
     <tr><th>Colour in Rhino</th><th>What the tool does</th></tr>
@@ -123,6 +123,19 @@
   <h3>Optional: change how the tool enters</h3>
   <div class="row">
     <div>
+      <p>In Pocketing, <b>Entry / Exit</b> has the same settings as RhinoCAM. The drawing in the panel shows what each length and angle means.</p>
+      <ul>
+        <li><b>Path</b> goes down in one smooth slope along the first pass.</li>
+        <li><b>Linear</b> slopes back and forth over a short distance.</li>
+        <li><b>Helix</b> goes down in a spiral.</li>
+        <li><b>None</b> plunges straight down. Only use it with a tool that can cut at its centre.</li>
+      </ul>
+      <p>Further down, choose whether the entry and exit apply at every cut level or only at the first and last.</p>
+    </div>
+    <figure><img class="shot" src="img/pocket-entry.png" width="430" height="480" alt="Entry / Exit tab of Pocketing with Path selected and a drawing of the entry and exit moves"></figure>
+  </div>
+  <div class="row">
+    <div>
       <p>In Profiling, <b>Entry / Exit</b> decides how the tool gets into the cut and out again.</p>
       <ul>
         <li><b>Lines &amp; Arcs</b> comes in from the side on a curve. It leaves the cleanest edge, but needs free space beside the part.</li>
@@ -130,7 +143,7 @@
         <li><b>None</b> plunges straight down at the start point.</li>
       </ul>
     </div>
-    <figure><img class="shot" src="img/profile-entry.png" width="430" height="492" alt="Entry / Exit tab of Profiling with Lines and Arcs selected"></figure>
+    <figure><img class="shot" src="img/profile-entry.png" width="430" height="493" alt="Entry / Exit tab of Profiling with Lines and Arcs selected"></figure>
   </div>
 </section>
 
@@ -141,12 +154,12 @@
     <div>
       <p>The top of the <b>Job</b> tab decides what you see in Rhino. Changes show at once, without computing again.</p>
       <ul>
-        <li><b>Paths:</b> show all toolpaths, only the selected operation, or none. The eye beside an operation switches just that one on or off.</li>
+        <li><b>Toolpaths:</b> show all toolpaths, only the selected operation, or none. The eye beside an operation switches just that one on or off.</li>
         <li><b>Stock:</b> choose <b>See-through</b> or <b>Off</b> when the material hides the toolpaths.</li>
         <li><b>Simulation:</b> untick it to hide the tool, its path and the cut material.</li>
       </ul>
     </div>
-    <figure><img class="shot" src="img/view.png" width="430" height="154" alt="Top of the Job tab with the choices Paths, Stock and Simulation"></figure>
+    <figure><img class="shot" src="img/view.png" width="430" height="157" alt="Top of the Job tab with the choices Toolpaths, Stock and Simulation"></figure>
   </div>
 
   <h3>Run the simulation</h3>
@@ -165,13 +178,15 @@
   <div class="row">
     <ol>
       <li>In the <b>Job</b> tab, check <b>Work zero</b>. With <b>Model origin</b>, X0 Y0 Z0 of the machine file is Rhino's origin: in the start file, the front left corner of the 240 × 160 mm block, on its top face. Set that same point on the machine.</li>
-      <li>Open the <b>Export</b> tab and choose a <b>Post</b>: G-code, CNC-STEP or ShopBot.</li>
+      <li>Open the <b>Export</b> tab and choose a <b>Post</b>: G-code, CNC-STEP or ShopBot. To use your own RhinoCAM post file (<code>.spm</code>), click <b>Add</b>.</li>
+      <li>Type a <b>Folder</b> or pick one with the <b>...</b> button.</li>
       <li>Choose your <b>Machine</b>. If it isn't listed, leave it on <b>Custom</b>.</li>
+      <li>Click <b>Preview</b> to read the code first, without writing a file.</li>
       <li>Click <b>Write files</b>, then <b>Open folder</b>. You get one file per setup. Read any warnings shown below the button.</li>
     </ol>
-    <figure><img class="shot" src="img/export.png" width="430" height="326" alt="Export tab with post, folder, machine and the Write files button"></figure>
+    <figure><img class="shot" src="img/export.png" width="430" height="366" alt="Export tab with post, folder, machine and the buttons Write files, Preview and Open folder"></figure>
   </div>
-  <p class="note"><b>Before cutting:</b> open the file in your machine's own software, check the speeds for your tool and material, and run it above the material first. Cam Hopper is a pre-release and doesn't calculate the load on the tool.</p>
+  <p class="note"><b>Before cutting:</b> open the file in your machine's own software, check the speeds for your tool and material, compare the first file of a post you added yourself with one from RhinoCAM, and run it above the material first. Cam Hopper is a pre-release and doesn't calculate the load on the tool.</p>
 </section>
 
 <section id="dish">
@@ -194,7 +209,7 @@
       <li>Check that <b>Part</b> says <b>1 polysurface visible inside the stock</b>. Every visible object inside the stock counts as part, so hide anything that isn't.</li>
       <li>Open <b>Tools</b>, click <b>+ Tool</b> and change the new tool to <b>Ball</b>, <b>6</b> mm.</li>
     </ol>
-    <figure><img class="shot" src="img/dish-result.png" width="430" height="605" alt="The dish job with its stock, part, Horizontal Roughing and Parallel Finishing"><figcaption>The finished job.</figcaption></figure>
+    <figure><img class="shot" src="img/dish-result.png" width="430" height="607" alt="The dish job with its stock, part, Horizontal Roughing and Parallel Finishing"><figcaption>The finished job.</figcaption></figure>
   </div>
 
   <h3>3. Rough it</h3>
@@ -245,9 +260,10 @@
     <ul>
       <li><b>F</b> is the cutting feed, <b>Fz</b> the plunge feed and <b>Ft</b> the speed between cuts, all in mm/min. The values for 6 mm tools are a starting point; check them for your material.</li>
       <li><b>☆</b> saves a tool to your library. <b>+ From library</b> brings it into another job.</li>
-      <li><b>Import</b> reads tool lists from CSV files, Cam Hopper JSON files and RhinoCAM <code>.vkb</code> libraries.</li>
+      <li><b>Import</b> adds tools to this job from CSV files, Cam Hopper JSON files and RhinoCAM <code>.vkb</code> libraries.</li>
+      <li>To fill your library instead, open the <b>Tools</b> tab and click <b>Import tools</b> (<code>.vkb</code> or JSON). Flat, ball and V-bit tools are read; others are skipped with a message. Check the feeds before you use them.</li>
     </ul>
-    <figure><img class="shot" src="img/tools.png" width="430" height="289" alt="The tool list with shape, diameter, flutes, speed and feeds"></figure>
+    <figure><img class="shot" src="img/tools.png" width="430" height="290" alt="The tool list with shape, diameter, flutes, speed and feeds"></figure>
   </div>
   <p>To reuse a whole job, type a name at the bottom of the Job tab and click <b>Save as template</b>. A template keeps the setups, tools and operations, but not the geometry. <b>Apply</b> replaces the current job.</p>
 </section>

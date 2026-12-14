@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Cam Hopper Grasshopper tutorial, published with index.html (see there). Component and input names as in 0.3.7. -->
+<!-- Cam Hopper Grasshopper tutorial, published with index.html (see there). Component and input names as in 0.4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -96,14 +96,15 @@
     <li>Set <b>Write</b> to <b>True</b> to save the file, and read the <b>Warnings</b> output. Set it back to False afterwards, or the file is written again after every change.</li>
   </ol>
   <figure><img class="shot" src="img/dish-sim.jpg" width="1400" height="1055" alt="Simulation of the dish halfway through finishing"><figcaption>The simulation is the same one as in the Rhino panel.</figcaption></figure>
+  <p>The simulation also plays in Rhino. If its material hides the toolpaths, set <b>Stock in Rhino</b> to <b>See-through</b> or <b>Off</b> in the Simulation tab.</p>
   <p class="note"><b>Before cutting:</b> open the file in your machine's own software, check the speeds for your tool and material, and run it above the material first.</p>
 </section>
 
 <section id="board">
   <h2>Cut a flat board</h2>
-  <p class="lead">The board from the <a href="tutorial.html#board">Rhino tutorial</a>: a pocket, four holes and the outline. Draw the same curves at Z 0.</p>
+  <p class="lead">The board from the <a href="tutorial.html#board">Rhino tutorial</a>: a pocket, four holes and the outline. Open its <a href="files/cam-hopper-board-start.3dm" download>start file</a> to get the curves.</p>
   <ol>
-    <li><b>Job Setup:</b> in Grasshopper, a board always needs a part and a stock. Use a mesh box of the board, from <code>0,0,-18</code> to <code>200,120,0</code>, as <b>Part Mesh</b>, and a larger box, from <code>-25,-25,-18</code> to <code>225,145,0</code>, as <b>Stock</b>. The tool needs that space around the outline.</li>
+    <li><b>Job Setup:</b> in Grasshopper, a board always needs a part and a stock. Use a mesh box of the board, from <code>20,20,-18</code> to <code>220,140,0</code>, as <b>Part Mesh</b>, and the block on the layer Stock, a box from <code>0,0,-18</code> to <code>240,160,0</code>, as <b>Stock</b>. The tool needs that space around the outline.</li>
     <li><b>Pocket:</b> wire the pocket curve into <b>Machining Region</b>, and that into <b>Pocketing</b>. Set <b>Depth</b> to <b>8</b>.</li>
     <li><b>Holes:</b> wire the circles into <b>Holes</b> of <b>Drilling</b>. Keep <b>Depth</b> at <b>10</b>.</li>
     <li><b>Outline:</b> wire the outline into <b>Profiling</b> and set <b>Depth</b> to <b>18</b>. For tabs, add <b>Profile Settings</b> with Tab Count <b>4</b>, Tab Width <b>10</b> and Tab Height <b>3</b>, and wire it into the hidden input <b>Profile Settings</b>.</li>

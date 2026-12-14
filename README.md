@@ -33,7 +33,7 @@ Rhino offers new versions by itself. To go back to an older one, install it over
 
 ## First steps
 
-- [**In Rhino**](https://pitsieben.github.io/cam-hopper-releases/tutorial.html): from an empty file to a machine file, first a flat board with a pocket, holes and an outline, then a 3D dish
+- [**In Rhino**](https://pitsieben.github.io/cam-hopper-releases/tutorial.html): from a ready-made start file to a machine file, first a flat board with a pocket, holes and an outline, then a 3D dish
 - [**In Grasshopper**](https://pitsieben.github.io/cam-hopper-releases/grasshopper.html): the same jobs from components, plus the 6-axis robot operations
 
 ## Report a problem

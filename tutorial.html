@@ -207,7 +207,7 @@
     <ol>
       <li>In the Job tab, click <b>Pick stock</b> and pick the 22 mm box. You can hide it afterwards.</li>
       <li>Check that <b>Part</b> says <b>1 polysurface visible inside the stock</b>. Every visible object inside the stock counts as part, so hide anything that isn't.</li>
-      <li>Open <b>Tools</b>, click <b>+ Tool</b> and change the new tool to <b>Ball</b>, <b>6</b> mm.</li>
+      <li>Open the <b>Tools</b> tab, click <b>New tool</b>, name it, set <b>Ball</b>, <b>6</b> mm and click <b>Save tool</b>. You pick it in the operations.</li>
     </ol>
     <figure><img class="shot" src="img/dish-result.png" width="430" height="607" alt="The dish job with its stock, part, Horizontal Roughing and Parallel Finishing"><figcaption>The finished job.</figcaption></figure>
   </div>
@@ -259,8 +259,7 @@
   <div class="row">
     <ul>
       <li><b>F</b> is the cutting feed, <b>Fz</b> the plunge feed and <b>Ft</b> the speed between cuts, all in mm/min. The values for 6 mm tools are a starting point; check them for your material.</li>
-      <li><b>☆</b> saves a tool to your library. <b>+ From library</b> brings it into another job.</li>
-      <li><b>Import</b> adds tools to this job from CSV files, Cam Hopper JSON files and RhinoCAM <code>.vkb</code> libraries.</li>
+      <li>Tools are made only in the <b>Tools</b> tab. Every saved tool is in the <b>Tool</b> list of each operation, in every job. Change a tool there and the jobs that use it follow.</li>
       <li>To fill your library instead, open the <b>Tools</b> tab and click <b>Import tools</b> (<code>.vkb</code> or JSON). Flat, ball and V-bit tools are read; others are skipped with a message. Check the feeds before you use them.</li>
     </ul>
     <figure><img class="shot" src="img/tools.png" width="430" height="290" alt="The tool list with shape, diameter, flutes, speed and feeds"></figure>

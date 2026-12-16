@@ -32,7 +32,7 @@ body:
     attributes:
       label: Versions
       description: Cam Hopper, Rhino and Windows or macOS.
-      placeholder: Cam Hopper 0.4.2, Rhino 8.36, Windows 11
+      placeholder: Cam Hopper 0.4.3, Rhino 8.36, Windows 11
   - type: textarea
     id: details
     attributes:

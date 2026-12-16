@@ -9,12 +9,17 @@
 <meta name="description" content="Download Cam Hopper, a CAM plug-in for Rhino 8 and Grasshopper, and learn to use it step by step.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
 </head>
 <body>
 <header><div class="wrap">
-  <nav class="top" aria-label="Site"><a class="on" aria-current="page" href="./">Download</a><a href="tutorial.html">Rhino tutorial</a><a href="grasshopper.html">Grasshopper tutorial</a><a href="https://github.com/pitsieben/cam-hopper-releases/issues/new/choose">Report a problem</a><a href="https://github.com/pitsieben/cam-hopper-releases">GitHub</a></nav>
-  <div class="brand"><img class="brand-banner" src="banner.png" alt="CAM Hopper"><div class="brand-copy"><span class="badge pre">pre-release</span><p class="tag">CAM for Rhino 8 — a panel in Rhino and components in Grasshopper · research prototype</p></div></div>
-  <div class="hero" id="hero"><span class="small">Loading the latest version…</span></div>
+  <nav class="top" aria-label="Site"><a class="on" aria-current="page" href="./">Download</a><a href="tutorial.html">Rhino tutorial</a><a href="grasshopper.html">Grasshopper tutorial</a><a href="https://github.com/pitsieben/cam-hopper-releases/issues/new/choose">Report a problem</a><a href="https://github.com/pitsieben/cam-hopper-releases">GitHub</a><button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button></nav>
+  <a class="brand-banner" href="#versions" aria-label="CAM Hopper for Rhino 8. View all versions">
+    <img class="brand-icon" src="logo.png" alt="">
+    <span class="brand-copy"><span class="brand-kicker"><span class="badge pre">pre-release</span><span>CAM for Rhino 8 and Grasshopper</span></span><strong class="brand-name">CAM Hopper</strong><span class="brand-description">Toolpath planning, simulation and export for Rhino and Grasshopper.</span></span>
+    <span class="brand-action"><span>All versions</span><span aria-hidden="true">↓</span></span>
+  </a>
+  <div id="download" class="download-block"><div class="hero" id="hero"><span class="small">Loading the latest version…</span></div></div>
 </div></header>
 <main class="wrap">
   <img class="shot" src="img/board-sim-end.jpg" width="1400" height="1055" alt="Simulation of a finished board in Cam Hopper: a pocket, four holes and the outline are cut">
@@ -34,7 +39,7 @@
     <li>Updates: Rhino offers new versions by itself (Update now / Later / Skip). <code>CamHopperUpdate</code> checks by hand.</li>
     <li>To go back to an older version, install it from the list below; it replaces the current one.</li>
   </ol></div>
-  <h2>All versions</h2>
+  <h2 id="versions">All versions</h2>
   <div id="list"><div class="card">Loading…</div></div>
 </main>
 <footer>Cam Hopper · research prototype · by Pit Siebenaler, built with help from Claude (Anthropic)</footer>

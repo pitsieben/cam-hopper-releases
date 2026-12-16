@@ -1,0 +1,141 @@
+CAM HOPPER (CamGh) - RESEARCH PROTOTYPE LICENCE
+
+Copyright (c) 2026 Pit Siebenaler. All rights reserved.
+Contributor: Leonard Boeker.
+
+Version 1.0, 2026-12-14. This licence replaces the MIT licence that earlier
+versions of this repository carried (see section 11).
+
+
+1. WHAT THIS SOFTWARE IS
+
+Cam Hopper (also called CamGh) is a RESEARCH PROTOTYPE, not a finished
+product. It is developed by Pit Siebenaler (the "Author") in his own free
+time, outside his professional duties. It is being tested on machines at the
+Institute for Advanced Architecture of Catalonia (IAAC), where the Author is
+professionally affiliated as a researcher. All intellectual property in the
+software remains with the Author.
+
+The aim of the project is to give students, fab labs and professionals an
+easier way into CAM software. For that purpose, use of the software is
+allowed as set out below. Nothing else is.
+
+"Software" means everything in this repository and in every package,
+installer or download made from it: source code, binaries, documentation,
+example files, images, icons and the web pages that go with it.
+
+
+2. WHAT YOU MAY DO
+
+You may, free of charge:
+
+a) install the Software on computers that you own or control, or that belong
+   to your school, university, fab lab or workplace, and run it there;
+b) use it for learning, teaching, research and for real work, including work
+   for clients. The G-code, toolpaths and other files that you generate with
+   the Software are yours;
+c) keep one backup copy of the installer or package that you received, for
+   re-installing on the machines named in (a);
+d) read the source code and the documentation for your own understanding;
+e) share screenshots, short excerpts and links to the official download page
+   when you talk or write about the Software, with credit to the Author.
+
+
+3. WHAT YOU MAY NOT DO
+
+Unless the Author has given you written permission first, you may NOT:
+
+a) copy the Software, except as section 2 allows;
+b) sell, resell, rent, lease, lend, license or sublicense the Software, or
+   charge anyone for access to it, or include it in anything that is sold;
+c) distribute, publish, upload or make the Software available to others in
+   whole or in part, in source or binary form, on any site, store, drive or
+   network, other than by pointing to the official download page;
+d) modify, adapt, translate or build on the Software, or create derivative
+   works from it, including forks that are published or shared;
+e) copy or reuse its code, algorithms, designs, icons, texts or images in
+   another product, project, paper or course material;
+f) reverse engineer, decompile or disassemble the binaries, except where the
+   law says you may despite this rule;
+g) offer the Software, or its function, as a hosted, cloud or paid service;
+h) remove or change this licence, copyright notices or the notice that the
+   Software is a research prototype;
+i) use the name "Cam Hopper" or the Author's name in a way that suggests that
+   you or your product are the source of the Software or endorse it.
+
+Placing the Software on a public site such as GitHub does not give you any
+right beyond those in section 2. Seeing the code is not permission to copy it.
+
+
+4. RESEARCH PROTOTYPE, NOT FOR UNSUPERVISED PRODUCTION
+
+The Software is unfinished and changes often. It can contain errors, produce
+wrong, unsafe or unexpected toolpaths and machine code, and stop working
+after an update. Features, file formats and saved jobs can change or be
+removed without notice. No support, maintenance, updates or fitness for any
+purpose is promised.
+
+CNC machines and robots can injure people and destroy tools, workpieces and
+machines. You are responsible for checking EVERY toolpath and every generated
+file (simulate it, read it in your machine's own software, and run it with
+safe feeds, guards and an emergency stop within reach) before you cut. The
+Software has not been certified for any machine, controller or post
+processor.
+
+
+5. YOUR FEEDBACK
+
+If you send the Author bug reports, ideas or other feedback, the Author may
+use them freely, without payment and without having to name you. You keep any
+rights in your own files and projects.
+
+
+6. THIRD-PARTY COMPONENTS
+
+The Software contains components of other authors, listed in
+THIRD-PARTY-NOTICES.md (at present Clipper2, Boost Software License 1.0).
+They stay under their own licences, which this licence does not change. The
+restrictions above apply to the Author's own work, not to those components.
+
+
+7. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, SAFETY AND
+NON-INFRINGEMENT.
+
+
+8. LIMIT OF LIABILITY
+
+TO THE FULLEST EXTENT THE LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR
+ANY CLAIM, LOSS OR DAMAGE ARISING FROM THE SOFTWARE OR ITS USE, INCLUDING
+INJURY, DAMAGE TO MACHINES, TOOLS, MATERIAL OR PROPERTY, LOST WORK, LOST
+PROFIT OR INDIRECT AND CONSEQUENTIAL LOSS, EVEN IF TOLD THAT SUCH LOSS WAS
+POSSIBLE. NOTHING IN THIS LICENCE EXCLUDES LIABILITY THAT CANNOT BE EXCLUDED
+BY LAW.
+
+
+9. TERMINATION
+
+Your rights under this licence end automatically if you break it. The Author
+may also end them for any user, with notice, for example when the research
+project ends. Then you must stop using the Software and delete your copies.
+Sections 3 to 8 and 10 continue to apply.
+
+
+10. GENERAL
+
+This licence is the whole agreement about the Software. If a part of it is
+void or cannot be enforced, the rest stays in force. Rights not granted here
+are reserved by the Author. Requests for other permissions (for example a
+commercial licence, teaching material, a fork or a partnership) go to the
+Author through the project's GitHub repository.
+
+
+11. EARLIER VERSIONS
+
+Earlier versions of this repository were published under the MIT licence.
+Copies that you already obtained under it, with that licence text, remain
+under it. Every copy, version and update obtained from this version of the
+repository on is under this licence only.

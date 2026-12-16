@@ -13,7 +13,7 @@
 <body>
 <header><div class="wrap">
   <nav class="top" aria-label="Site"><a class="on" aria-current="page" href="./">Download</a><a href="tutorial.html">Rhino tutorial</a><a href="grasshopper.html">Grasshopper tutorial</a><a href="https://github.com/pitsieben/cam-hopper-releases/issues/new/choose">Report a problem</a><a href="https://github.com/pitsieben/cam-hopper-releases">GitHub</a></nav>
-  <div class="brand"><img src="logo.png" alt="Cam Hopper logo"><div><h1>Cam Hopper <span class="badge pre" style="vertical-align:middle;font-size:12px">pre-release</span></h1><p class="tag">CAM for Rhino 8 – a panel in Rhino and components in Grasshopper · pre-release for internal use at IAAC</p></div></div>
+  <div class="brand"><img src="logo.png" alt="Cam Hopper logo"><div><h1>Cam Hopper <span class="badge pre" style="vertical-align:middle;font-size:12px">pre-release</span></h1><p class="tag">CAM for Rhino 8 – a panel in Rhino and components in Grasshopper · research prototype</p></div></div>
   <div class="hero" id="hero"><span class="small">Loading the latest version…</span></div>
 </div></header>
 <main class="wrap">
@@ -25,7 +25,7 @@
     <a class="tile" href="grasshopper.html"><img class="wiretile" src="img/grasshopper.png" alt=""><div><b>Use Grasshopper</b><span>Build the job from components, also for 6-axis robots</span></div></a>
   </div>
   <h2>About</h2>
-  <div class="card"><p>Cam Hopper is a pre-release, currently just for internal use at IAAC. It's a research project by Pit Siebenaler, built with help from Claude (Anthropic). Please check every toolpath before cutting.</p></div>
+  <div class="card"><p>Cam Hopper is a research prototype, developed in free time by Pit Siebenaler, with contributions from Leonard Boeker, and built with help from Claude (Anthropic). It is tested on machines at IAAC. Free to use, also for real work, but you may not copy, redistribute, sell, host, modify or fork it without written permission (see the <a href="https://github.com/pitsieben/cam-hopper-releases/blob/main/LICENSE">licence</a>). Please check every toolpath before cutting.</p></div>
   <h2>Install</h2>
   <div class="card"><ol class="steps">
     <li>Close Rhino, download the setup and run it. Windows SmartScreen may warn because the file is not code-signed: <b>More info › Run anyway</b>.</li>
@@ -37,18 +37,19 @@
   <h2>All versions</h2>
   <div id="list"><div class="card">Loading…</div></div>
 </main>
-<footer>Cam Hopper · pre-release for internal use at IAAC · by Pit Siebenaler, built with help from Claude (Anthropic)</footer>
+<footer>Cam Hopper · research prototype · by Pit Siebenaler, built with help from Claude (Anthropic)</footer>
 <script>
 const REPO = "pitsieben/cam-hopper-releases";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-// Small Markdown subset of the release notes: bullets, **bold**, `code`, paragraphs.
+// Small Markdown subset of the release notes: bullets, **bold**, `code`, links, rules, paragraphs.
 function md(text) {
-  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
   let html = "", list = false;
   for (const line of (text || "").split(/\r?\n/)) {
     const li = line.match(/^\s*[-*]\s+(.*)$/);
     if (li) { if (!list) { html += "<ul>"; list = true; } html += `<li>${inline(li[1])}</li>`; continue; }
     if (list) { html += "</ul>"; list = false; }
+    if (/^-{3,}\s*$/.test(line)) { html += "<hr>"; continue; }
     if (line.trim()) html += `<p>${inline(line.replace(/^#+\s*/, ""))}</p>`;
   }
   return html + (list ? "</ul>" : "");

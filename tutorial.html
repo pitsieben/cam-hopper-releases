@@ -34,7 +34,7 @@
 
 <section id="start">
   <h2>Open the panel</h2>
-  <p class="lead">You need Rhino 8 on Windows with Cam Hopper <a href="./">installed</a>.</p>
+  <p class="lead">You need Rhino 8 for Windows or Mac with Cam Hopper <a href="./">installed</a>. On a Mac, read <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.</p>
   <div class="row">
     <ol>
       <li>Start Rhino with a new file in <b>millimetres</b>, or open the <a href="files/cam-hopper-board-start.3dm" download>start file</a> for the first board.</li>
@@ -43,7 +43,7 @@
     </ol>
     <figure><img class="shot" src="img/panel-empty.png" width="430" height="515" alt="The Job tab of an empty job: stock, work zero and the + Operation button"><figcaption>The Job tab of a new file.</figcaption></figure>
   </div>
-  <p>The job is saved inside your Rhino file, and every change can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+  <p>The job is saved inside your Rhino file, and every change can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>Z</kbd>).</p>
 </section>
 
 <section id="board">
@@ -278,8 +278,8 @@
   <h2>When something is off</h2>
   <div class="scroll"><table>
     <tr><th>What you see</th><th>What to do</th></tr>
-    <tr><td><code>CamHopperPanel</code> is an unknown command</td><td>Run <code>PlugInManager</code>, click <b>Install...</b> and choose <code>%APPDATA%\Grasshopper\Libraries\CamGh\CamHopper.rhp</code>. This is needed once.</td></tr>
-    <tr><td>The panel keeps saying the engine is starting or not reachable</td><td>Close Rhino, end <code>CamGh.Engine</code> in the Task Manager if it is still there, and start Rhino again.</td></tr>
+    <tr><td><code>CamHopperPanel</code> is an unknown command</td><td>Windows: run <code>PlugInManager</code>, click <b>Install...</b> and choose <code>%APPDATA%\Grasshopper\Libraries\CamGh\CamHopper.rhp</code>. This is needed once. Mac: quit Rhino, run <code>Install-CamGh.command</code> again and restart Rhino.</td></tr>
+    <tr><td>The panel keeps saying the engine is starting or not reachable</td><td>Close Rhino, end <code>CamGh.Engine</code> in the Task Manager (Mac: Activity Monitor) if it is still there, and start Rhino again.</td></tr>
     <tr><td>"pick the stock first"</td><td>Roughing and finishing need a stock: a closed box, cylinder or mesh.</td></tr>
     <tr><td>"nothing visible inside the stock"</td><td>Show the part and check that it sits inside the stock.</td></tr>
     <tr><td>A warning about the tool reach</td><td>The tool is too short for the depth. Without a set length, Cam Hopper assumes 4 times the diameter. Use a thicker tool or a shallower cut.</td></tr>

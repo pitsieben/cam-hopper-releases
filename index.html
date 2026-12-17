@@ -32,12 +32,20 @@
   <h2>About</h2>
   <div class="card"><p>Cam Hopper is a research prototype, developed in free time by Pit Siebenaler, with contributions from Leonard Boeker, and built with help from Claude (Anthropic). It is tested on machines at IAAC. Free to use, also for real work, but you may not copy, redistribute, sell, host, modify or fork it without written permission (see the <a href="https://github.com/pitsieben/cam-hopper-releases/blob/main/LICENSE">licence</a>). Please check every toolpath before cutting.</p></div>
   <h2>Install</h2>
+  <h3>Windows</h3>
   <div class="card"><ol class="steps">
     <li>Close Rhino, download the setup and run it. Windows SmartScreen may warn because the file is not code-signed: <b>More info › Run anyway</b>.</li>
     <li><b>First install only:</b> start Rhino 8, run <code>PlugInManager</code>, click <b>Install...</b> and choose <code>%APPDATA%\Grasshopper\Libraries\CamGh\CamHopper.rhp</code>. Rhino remembers it; updates do not need this step.</li>
     <li>Run the command <code>CamHopperPanel</code>. Grasshopper users find the <b>CamGh</b> tab. Then follow the <a href="tutorial.html">tutorial</a>.</li>
     <li>Updates: Rhino offers new versions by itself (Update now / Later / Skip). <code>CamHopperUpdate</code> checks by hand.</li>
     <li>To go back to an older version, install it from the list below; it replaces the current one.</li>
+  </ol></div>
+  <h3 id="mac">macOS</h3>
+  <div class="card"><p>For Rhino 8 for Mac, Apple Silicon and Intel. The Mac version is new: Grasshopper is tested, the Rhino panel is not yet. Please <a href="https://github.com/pitsieben/cam-hopper-releases/issues/new/choose">report problems</a>.</p><ol class="steps">
+    <li>Quit Rhino, download <b>CamHopper-Mac</b> (<span id="maclink">from the latest version</span>) and unzip it.</li>
+    <li>Right-click <code>Install-CamGh.command</code> and choose <b>Open</b> (macOS asks once, because the file is not signed). It installs the Grasshopper plug-in and the Rhino panel; there is no extra step in Rhino.</li>
+    <li>Run the command <code>CamHopperPanel</code>, or open Grasshopper and find the <b>CamGh</b> tab.</li>
+    <li>Updates: Rhino tells you about new versions and opens this page; download the new zip and run the installer again.</li>
   </ol></div>
   <h2 id="versions">All versions</h2>
   <div id="list"><div class="card">Loading…</div></div>
@@ -60,6 +68,7 @@ function md(text) {
   return html + (list ? "</ul>" : "");
 }
 const setup = r => (r.assets || []).find(a => /^CamHopper-Setup.*\.exe$/i.test(a.name));
+const mac = r => (r.assets || []).find(a => /^CamHopper-Mac.*\.zip$/i.test(a.name));
 const size = a => a ? ` (${(a.size / 1048576).toFixed(0)} MB)` : "";
 async function load() {
   try {
@@ -69,15 +78,17 @@ async function load() {
     const latest = rels.find(r => !r.prerelease);
     if (latest && setup(latest)) {
       const a = setup(latest);
-      document.getElementById("hero").innerHTML = `<a class="btn" href="${esc(a.browser_download_url)}">Download Cam Hopper ${esc(latest.tag_name.replace(/^v/, ""))}${size(a)}</a><a class="btn dark" href="tutorial.html">Start the tutorial</a>
-        <span class="small">Windows · Rhino 8 · released ${new Date(latest.published_at).toLocaleDateString()}</span>`;
+      document.getElementById("hero").innerHTML = `<a class="btn" href="${esc(a.browser_download_url)}">Download Cam Hopper ${esc(latest.tag_name.replace(/^v/, ""))}${size(a)}</a>${mac(latest) ? `<a class="btn ghost" href="${esc(mac(latest).browser_download_url)}">Download for Mac${size(mac(latest))}</a>` : ""}<a class="btn dark" href="tutorial.html">Start the tutorial</a>
+        <span class="small">Windows${mac(latest) ? " and macOS" : ""} · Rhino 8 · released ${new Date(latest.published_at).toLocaleDateString()}</span>`;
     } else document.getElementById("hero").innerHTML = `<span class="small">No version released yet.</span>`;
+    const lm = rels.find(r => !r.prerelease && mac(r));
+    if (lm) document.getElementById("maclink").innerHTML = `<a href="${esc(mac(lm).browser_download_url)}">version ${esc(lm.tag_name.replace(/^v/, ""))}${size(mac(lm))}</a>`;
     document.getElementById("list").innerHTML = rels.length ? rels.map((r, i) => {
       const a = setup(r), v = r.tag_name.replace(/^v/, "");
       return `<div class="card"><div class="rel-head"><h3>${esc(v)}</h3>
         ${r === latest ? '<span class="badge latest">latest</span>' : ""}${r.prerelease ? '<span class="badge pre">pre-release</span>' : ""}
         <span class="date">${new Date(r.published_at).toLocaleDateString()}</span>
-        ${a ? `<a class="btn${r === latest ? "" : " ghost"}" href="${esc(a.browser_download_url)}">Download${size(a)}</a>` : ""}</div>
+        ${a ? `<a class="btn${r === latest ? "" : " ghost"}" href="${esc(a.browser_download_url)}">Windows${size(a)}</a>` : ""}${mac(r) ? `<a class="btn ghost" href="${esc(mac(r).browser_download_url)}">Mac${size(mac(r))}</a>` : ""}</div>
         ${i < 3 ? `<div class="notes">${md(r.body)}</div>` : `<details><summary>Release notes</summary><div class="notes">${md(r.body)}</div></details>`}</div>`;
     }).join("") : `<div class="card">No version released yet.</div>`;
   } catch (e) {

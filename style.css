@@ -108,7 +108,7 @@ footer { padding: 24px; border-top: 1px solid var(--line); color: var(--muted); 
 .tile img.wiretile { object-position: 50% 50%; }
 .tut { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 42px; align-items: start; }
 .toc { position: sticky; top: 20px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px; }
-.toc a { display: block; padding: 7px 9px; border-radius: 7px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.toc a { display: block; padding: 7px 9px; border-radius: 6px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
 .toc a:hover { border-left-color: var(--green); color: var(--green); background: var(--green-soft); }
 .tut section { margin-bottom: 48px; scroll-margin-top: 20px; }
 .tut section > h2 { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 25px; }

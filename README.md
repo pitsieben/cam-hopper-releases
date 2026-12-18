@@ -11,7 +11,7 @@
 
 ![Simulation of a finished board: a pocket, four holes and the outline are cut](img/board-sim-end.jpg)
 
-> **Cam Hopper is a research prototype**, developed in free time by Pit Siebenaler, with contributions from Leonard Boeker, and built with help from Claude (Anthropic). It is tested on machines at IAAC. Free to use, also for real work, but you may not copy, redistribute, sell, host, modify or fork it without written permission. See the [licence](https://github.com/pitsieben/cam-hopper-releases/blob/main/LICENSE). Please check every toolpath before cutting. Simulate the job and look at the file in your machine's own software.
+> **Cam Hopper is a research prototype**, developed by Pit Siebenaler, with contributions from Leonard Boeker, and built with help from Claude (Anthropic). It is tested on machines at IAAC. Free to use, also for real work, but you may not copy, redistribute, sell, host, modify or fork it without written permission. See the [licence](https://github.com/pitsieben/cam-hopper-releases/blob/main/LICENSE). Please check every toolpath before cutting. Simulate the job and look at the file in your machine's own software.
 
 ## What it does
 

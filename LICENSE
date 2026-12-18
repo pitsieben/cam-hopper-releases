@@ -10,11 +10,10 @@ versions of this repository carried (see section 11).
 1. WHAT THIS SOFTWARE IS
 
 Cam Hopper (also called CamGh) is a RESEARCH PROTOTYPE, not a finished
-product. It is developed by Pit Siebenaler (the "Author") in his own free
-time, outside his professional duties. It is being tested on machines at the
-Institute for Advanced Architecture of Catalonia (IAAC), where the Author is
-professionally affiliated as a researcher. All intellectual property in the
-software remains with the Author.
+product. It is developed by Pit Siebenaler (the "Author"). It is being tested
+on machines at the Institute for Advanced Architecture of Catalonia (IAAC),
+where the Author is professionally affiliated as a researcher. All
+intellectual property in the software remains with the Author.
 
 The aim of the project is to give students, fab labs and professionals an
 easier way into CAM software. For that purpose, use of the software is
